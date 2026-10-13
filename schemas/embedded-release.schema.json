@@ -14,6 +14,7 @@
     "pipeline_attestation"
   ],
   "properties": {
+    "$schema": { "type": "string" },
     "schema": {
       "type": "string",
       "const": "wellmanifest.semver/embedded-release/v1"

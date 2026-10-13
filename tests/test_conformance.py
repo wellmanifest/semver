@@ -64,6 +64,14 @@ class TestSemVerConformance(unittest.TestCase):
         self.assertFalse(ok)
         self.assertTrue(any("SEMVER-013" in v for v in violations))
 
+    def test_hardware_matrix_schema_validation(self):
+        import jsonschema
+        matrix_path = Path(__file__).resolve().parents[1] / "examples/hardware-matrix.json"
+        schema_path = Path(__file__).resolve().parents[1] / "schemas/hardware-matrix.schema.json"
+        matrix_data = load_json(matrix_path)
+        schema_data = load_json(schema_path)
+        jsonschema.validate(instance=matrix_data, schema=schema_data)
+
 
 if __name__ == "__main__":
     unittest.main()

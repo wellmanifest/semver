@@ -10,6 +10,7 @@
     "profiles"
   ],
   "properties": {
+    "$schema": { "type": "string" },
     "schema": {
       "type": "string",
       "const": "wellmanifest.semver/hardware-matrix/v1"
