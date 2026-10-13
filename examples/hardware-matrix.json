@@ -1,0 +1,29 @@
+{
+  "$schema": "https://wellmanifest.dev/schemas/semver/hardware-matrix/v1",
+  "schema": "wellmanifest.semver/hardware-matrix/v1",
+  "matrix_version": "2026.10",
+  "profiles": [
+    {
+      "profile_id": "cores3-lan-dri0050",
+      "board_model": "M5Stack CoreS3",
+      "soc": "ESP32-S3 (FN8)",
+      "supported_firmware_semver_range": ">=1.14.0 <2.0.0",
+      "interfaces": {
+        "i2c_bus_count": 1,
+        "spi_ethernet": "W5500 via M136 module",
+        "uart_peripherals": ["COMMU TTL (GPIO43/44)", "USB Serial/JTAG"]
+      }
+    },
+    {
+      "profile_id": "displaynet-rpi5",
+      "board_model": "Raspberry Pi 5 Model B",
+      "soc": "Broadcom BCM2712 (ARM64)",
+      "supported_firmware_semver_range": ">=1.0.0 <2.0.0",
+      "interfaces": {
+        "i2c_bus_count": 5,
+        "spi_ethernet": "Integrated Gigabit Ethernet",
+        "uart_peripherals": ["FTDI USB-UART (Tic T249)", "CP2102 USB-UART (DRI0050)"]
+      }
+    }
+  ]
+}

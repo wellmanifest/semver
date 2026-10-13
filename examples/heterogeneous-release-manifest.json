@@ -1,0 +1,52 @@
+{
+  "$schema": "https://wellmanifest.dev/schemas/semver/embedded-release/v1",
+  "schema": "wellmanifest.semver/embedded-release/v1",
+  "release_id": "rel-9b7e41ac",
+  "system_version": "1.1.60",
+  "target_platform": "c2004-heterogeneous-fleet",
+  "created_at": "2026-10-13T06:20:00Z",
+  "components": [
+    {
+      "component_id": "c2004-host-displaynet",
+      "tier": "edge_host",
+      "target_hardware": "Raspberry Pi 5 (ARM64)",
+      "version": "1.1.60",
+      "git_commit": "e21a9a7a65a1e0a09a3e4ebda039cab938d4f790",
+      "binary_identity": {
+        "sha256": "4a71b8e6f159a4358d7c2f6d2b31c9a0d8e4b7c61f2a3e5c9b7d8e1f4a3c2b1a"
+      }
+    },
+    {
+      "component_id": "stacknet-controller-firmware",
+      "tier": "microcontroller_firmware",
+      "target_hardware": "M5Stack CoreS3 (ESP32-S3)",
+      "version": "1.14.28",
+      "git_commit": "d2379bbf469d8115b2abdacbe0671908b2e659f7",
+      "binary_identity": {
+        "sha256": "2720c49d9858dbfeb591fc495524d08943023a9c0cbe9e2c8672671e3800b1d1",
+        "elf_sha256": "686d8cf89341e235539941b22a3fb78ce233a3f5f823c1b1be60fb0a215ee7f2",
+        "image_size_bytes": 1700176,
+        "target_partition": "ota_0"
+      }
+    },
+    {
+      "component_id": "oql-scenario-contract",
+      "tier": "protocol_contract",
+      "version": "1.0.4",
+      "git_commit": "dc3d5a672c278f4f40f4a9ad93e5d36d7cfa32e4"
+    }
+  ],
+  "compatibility": {
+    "min_host_version": "1.1.58",
+    "min_mcu_firmware_version": "1.14.25",
+    "oql_contract_version": "stacknet-runtime-v1",
+    "nvs_migration_required": false
+  },
+  "pipeline_attestation": {
+    "pipeline_id": "pipe-run-20261013-0544",
+    "hil_simulation_passed": true,
+    "safe_state_preconditions_verified": true,
+    "dual_build_verified": true,
+    "static_safety_analyzed": true
+  }
+}

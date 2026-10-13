@@ -1,0 +1,30 @@
+{
+  "$schema": "https://wellmanifest.dev/schemas/semver/pipeline-run/v1",
+  "schema": "wellmanifest.semver/pipeline-run/v1",
+  "run_id": "pipe-run-20261013-0544",
+  "commit_sha": "e21a9a7a65a1e0a09a3e4ebda039cab938d4f790",
+  "stages": {
+    "static_analysis": {
+      "passed": true,
+      "memory_leak_free": true,
+      "iram_overflow_free": true
+    },
+    "dual_build": {
+      "passed": true,
+      "host_container_sha256": "4a71b8e6f159a4358d7c2f6d2b31c9a0d8e4b7c61f2a3e5c9b7d8e1f4a3c2b1a",
+      "firmware_elf_sha256": "686d8cf89341e235539941b22a3fb78ce233a3f5f823c1b1be60fb0a215ee7f2"
+    },
+    "hil_simulation": {
+      "passed": true,
+      "test_count": 42,
+      "failures": 0
+    },
+    "safe_state_validation": {
+      "passed": true,
+      "motors_deenergized": true,
+      "pumps_stopped": true,
+      "valves_closed": true
+    }
+  },
+  "verdict": "PASSED"
+}
