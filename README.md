@@ -2,7 +2,7 @@
 
 Standard Semantycznego Wersjonowania (SemVer) i Potoków CI/CD dla heterogenicznych systemów rozproszonych łączących komputery brzegowe (np. Raspberry Pi 5) oraz mikrokontrolery sterujące z oprogramowaniem układowym (np. M5Stack CoreS3 / ESP32-S3).
 
-Wersja normatywna: **0.1.0**. HOME: `wellmanifest`.
+Wersja normatywna: **0.2.0**. HOME: `wellmanifest`.
 
 ---
 
@@ -18,6 +18,7 @@ Wersja normatywna: **0.1.0**. HOME: `wellmanifest`.
 - **A/B Dual-Bank OTA (`SEMVER-013`)**: Zapis do partycji nieaktywnej z ochroną `If-Match`.
 - **Samo-weryfikacja i sprzętowy rollback (`SEMVER-015` - `SEMVER-016`)**: Stan `pending_verify` po reboocie i automatyczny powrót do poprzedniego obrazu w razie awarii.
 - **Separacja Git Merge od flashowania sprzętu (`SEMVER-018`)**: Zgodnie z `wellmanifest/merge`, commit na `main` nie flashuje automatycznie mikrokontrolerów.
+- **Atomowy bump na zmianę materialną (`SEMVER-024`–`SEMVER-026`)**: Zmiana materialna w tickecie/PR wymaga ścisłego podbicia głównego nośnika SemVer (`VERSION`) w tym samym PR oraz pełnej synchronizacji zadeklarowanych nośników wtórnych (`.governance/semver-policy.json`).
 
 ---
 
@@ -46,4 +47,5 @@ python3 operations/conformance.py examples/heterogeneous-release-manifest.json -
 - [Schemat manifestu wydania (`schemas/embedded-release.schema.json`)](schemas/embedded-release.schema.json)
 - [Schemat macierzy sprzętowej (`schemas/hardware-matrix.schema.json`)](schemas/hardware-matrix.schema.json)
 - [Schemat atestacji potoku (`schemas/pipeline-run.schema.json`)](schemas/pipeline-run.schema.json)
+- [Schemat polityki bumpowania wersji (`schemas/bump-policy.schema.json`)](schemas/bump-policy.schema.json)
 - [Przykłady (`examples/`)](examples/)

@@ -9,7 +9,14 @@ PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
-from operations.conformance import load_json, validate_embedded_release_manifest
+import subprocess
+from operations.conformance import (
+    compare_semver,
+    evaluate_bump_diff,
+    load_json,
+    validate_bump_policy,
+    validate_embedded_release_manifest,
+)
 
 
 class TestSemVerConformance(unittest.TestCase):
@@ -71,6 +78,74 @@ class TestSemVerConformance(unittest.TestCase):
         matrix_data = load_json(matrix_path)
         schema_data = load_json(schema_path)
         jsonschema.validate(instance=matrix_data, schema=schema_data)
+
+    def test_bump_policy_schema_and_validation(self):
+        import jsonschema
+        root = Path(__file__).resolve().parents[1]
+        policy_data = load_json(root / "examples/bump-policy.json")
+        schema_data = load_json(root / "schemas/bump-policy.schema.json")
+        jsonschema.validate(instance=policy_data, schema=schema_data)
+        ok, passed, violations = validate_bump_policy(policy_data)
+        self.assertTrue(ok, f"Expected bump-policy to pass: {violations}")
+        self.assertIn("SEMVER-025", passed)
+        self.assertIn("SEMVER-026", passed)
+
+    def test_evaluate_bump_diff_matrix(self):
+        root = Path(__file__).resolve().parents[1]
+        policy = load_json(root / "examples/bump-policy.json")
+
+        # Material change + strict patch/minor/major bump -> PASS
+        for bumped in ("1.0.1", "1.1.0", "2.0.0"):
+            ok, _, violations = evaluate_bump_diff(
+                policy, "1.0.0", bumped, ["src/app.py"], {"pyproject.toml": bumped, "package.json": bumped}
+            )
+            self.assertTrue(ok, violations)
+
+        # Material change without bump -> FAIL SEMVER-025
+        ok, _, violations = evaluate_bump_diff(
+            policy, "1.0.0", "1.0.0", ["src/app.py"], {"pyproject.toml": "1.0.0", "package.json": "1.0.0"}
+        )
+        self.assertFalse(ok)
+        self.assertTrue(any("SEMVER-025" in v for v in violations))
+
+        # Downgrade -> FAIL SEMVER-025 (including prerelease < release)
+        self.assertEqual(compare_semver("1.0.1-alpha.1", "1.0.1"), -1)
+        ok, _, violations = evaluate_bump_diff(
+            policy, "1.0.1", "1.0.1-alpha.1", ["scripts/run.sh"], {"pyproject.toml": "1.0.1-alpha.1"}
+        )
+        self.assertFalse(ok)
+        self.assertTrue(any("SEMVER-025" in v for v in violations))
+
+        # Non-material-only change without bump -> PASS
+        ok, _, violations = evaluate_bump_diff(
+            policy, "1.0.0", "1.0.0", ["docs/guide.md", "tests/test_x.py"], {"pyproject.toml": "1.0.0"}
+        )
+        self.assertTrue(ok, violations)
+
+        # Initial VERSION introduction -> PASS
+        ok, _, violations = evaluate_bump_diff(
+            policy, None, "2.0.1", ["src/app.py"], {"pyproject.toml": "2.0.1"}
+        )
+        self.assertTrue(ok, violations)
+
+        # Secondary carrier drift -> FAIL SEMVER-026
+        ok, _, violations = evaluate_bump_diff(
+            policy, "1.0.0", "1.0.1", ["src/app.py"], {"pyproject.toml": "1.0.1", "package.json": "1.0.0"}
+        )
+        self.assertFalse(ok)
+        self.assertTrue(any("SEMVER-026" in v for v in violations))
+
+    def test_cli_policy_validation(self):
+        root = Path(__file__).resolve().parents[1]
+        proc = subprocess.run(
+            [sys.executable, "operations/conformance.py", "--policy", "examples/bump-policy.json", "--json"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        self.assertIn('"conformance": "PASS"', proc.stdout)
 
 
 if __name__ == "__main__":

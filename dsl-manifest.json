@@ -3,7 +3,7 @@
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.semver",
   "name": "Wellmanifest Embedded Semantic Versioning and CI/CD Pipeline Lifecycle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "normative",
   "purpose": "Standardize semantic versioning, immutable binary identities, dual-build CI/CD, A/B OTA deployment, and hardware safety contracts for heterogeneous fleets spanning Linux edge hosts (e.g. Raspberry Pi 5) and microcontroller firmware (e.g. M5Stack CoreS3 / ESP32-S3).",
   "domain": "embedded-semver-cicd",
@@ -64,6 +64,11 @@
       "digest": "sha256:pipeline-schema"
     },
     {
+      "path": "schemas/bump-policy.schema.json",
+      "role": "schema",
+      "digest": "sha256:bump-policy-schema"
+    },
+    {
       "path": "operations/conformance.py",
       "role": "parser-contract",
       "digest": "sha256:conformance"
@@ -75,7 +80,7 @@
     }
   ],
   "rules": {
-    "count": 24,
+    "count": 26,
     "prefix": "SEMVER-",
     "catalog": "policy.json"
   }

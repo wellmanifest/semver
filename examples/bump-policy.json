@@ -1,0 +1,44 @@
+{
+  "$schema": "https://wellmanifest.com/schemas/semver/bump-policy/v1",
+  "schema": "wellmanifest.semver/bump-policy/v1",
+  "version": "0.2.0",
+  "authority": "none",
+  "effect_model": "read-only-conformance",
+  "enforcement": "enforce",
+  "primary_version_file": "VERSION",
+  "default_bump": "patch",
+  "require_changelog": false,
+  "synchronized_files": [
+    {
+      "path": "pyproject.toml",
+      "format": "toml-project"
+    },
+    {
+      "path": "package.json",
+      "format": "json-version"
+    }
+  ],
+  "material_paths": [
+    "src/**",
+    "scripts/**"
+  ],
+  "non_material_paths": [
+    "project/**",
+    "TODO.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/**",
+    ".governance/**",
+    ".subactor/**",
+    ".github/**",
+    "tests/**"
+  ],
+  "excluded_dirs": [
+    ".git",
+    ".worktrees",
+    "node_modules",
+    ".venv",
+    "dist",
+    "build"
+  ]
+}
