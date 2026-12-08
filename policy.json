@@ -2,7 +2,7 @@
   "$schema": "https://wellmanifest.dev/schemas/policy-dsl/v1",
   "schema": "wellmanifest.semver/policy/v1",
   "id": "wellmanifest.semver",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "normative",
   "home": "wellmanifest",
   "shape": "domain_pack",
@@ -152,6 +152,18 @@
       "id": "SEMVER-024",
       "topic": "atomic-version-bumping",
       "requirement": "Version increments in source code must be atomic across VERSION files, package descriptors, firmware C headers, and CHANGELOG.md entries in a dedicated change ticket.",
+      "verification": "semantic"
+    },
+    {
+      "id": "SEMVER-025",
+      "topic": "material-change-version-bump",
+      "requirement": "Every pull request or ticket branch introducing a material change (matching declared material_paths, or any path not excluded by non_material_paths in .governance/semver-policy.json) must strictly increment the repository primary SemVer carrier relative to the target merge base within the same implementation ticket or PR, aligning with wellmanifest/new-project Rule #23. Equal versions, downgrades, or invalid SemVer fail closed; non-material governance, tracking, documentation, and test-only changes do not require a bump unless explicitly listed in material_paths.",
+      "verification": "semantic"
+    },
+    {
+      "id": "SEMVER-026",
+      "topic": "synchronized-version-carriers",
+      "requirement": "All declared secondary version carriers in .governance/semver-policy.json (such as pyproject.toml, package.json, Cargo.toml, Python __version__, and C firmware version headers) must match the primary version atomically with zero drift. Dynamic metadata referencing the primary file (e.g. PEP 621 version = {file = \"VERSION\"}) is conforming; independently versioned git submodules and excluded directories must not be rewritten or reported as drift.",
       "verification": "semantic"
     }
   ]

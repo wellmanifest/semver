@@ -176,3 +176,14 @@ Każde oficjalne wydanie systemu w architekturze RPi5 + M5Stack generuje zwalido
   }
 }
 ```
+
+---
+
+## 7. Atomowe podbijanie wersji przy zmianach materialnych (`SEMVER-024` - `SEMVER-026`)
+
+Zgodnie z regułą #23 standardu `wellmanifest/new-project` (*Require Material Delivery*), podbicie wersji i powiązane projekcje dołączają do swojego materialnego ticketa implementacyjnego zamiast tworzyć osobny PR wyłącznie pod wydanie.
+
+1. **Atomowość nośników (`SEMVER-024`, `SEMVER-026`)**: Zmiana głównej wersji w `VERSION` musi iść w parze z aktualizacją zadeklarowanych nośników wtórnych (`pyproject.toml`, `package.json`, `Cargo.toml`, `__version__`, nagłówki C firmware) z wyłączeniem dynamicznych odwołań (np. `version = {file = "VERSION"}`) oraz niezależnie wersjonowanych submodułów Git.
+2. **Wymuszenie przy zmianie materialnej (`SEMVER-025`)**: Każda gałąź/PR wprowadzająca zmianę w plikach objętych przez `material_paths` (lub poza listą `non_material_paths`) w `.governance/semver-policy.json` musi ściśle zwiększyć wartość SemVer względem bazy scalenia (`merge-base`). Równa wersja, cofnięcie wersji lub niepoprawny format SemVer zatrzymuje bramkę (`fail closed`).
+3. **Deklaratywna polityka repozytorium**: Zasady dla danego repozytorium opisuje plik `.governance/semver-policy.json` walidowany wobec schematu [`schemas/bump-policy.schema.json`](../../schemas/bump-policy.schema.json) (bez uprawnień wykonawczych: `authority: "none"`, `effect_model: "read-only-conformance"`).
+4. **Spójność workstreamów**: Repozytoria korzystające z `new-project.governance/v2` muszą przyznawać uprawnienia do pliku `VERSION` workstreamom realizującym zmiany materialne (np. `application`), aby `SEMVER-025` nie kolidowało z `GOV-WORKSTREAM-003`.

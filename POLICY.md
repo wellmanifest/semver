@@ -51,6 +51,9 @@ Per `wellmanifest/merge`, branch merges and pushes to `main` update code governa
 ### INV-SEMVER-010: Offline Conformance Verification
 Standard compliance tooling (`conformance.py`) MUST execute completely offline without network access, hardware dependencies, or side effects.
 
+### INV-SEMVER-011: Material-Change Atomic Version Bump & Carrier Parity
+Every pull request or ticket branch introducing a material change (as declared by `.governance/semver-policy.json`, or any path not covered by `non_material_paths`) MUST strictly increment the primary SemVer carrier relative to the target merge base within the same implementation ticket/PR (`SEMVER-025`, aligned with `wellmanifest/new-project` Rule #23). All declared secondary version carriers MUST match the primary version atomically (`SEMVER-026`), excluding dynamic references to `VERSION` and independently versioned submodules.
+
 ---
 
 ## 3. Schemas and Routing
@@ -58,4 +61,5 @@ Standard compliance tooling (`conformance.py`) MUST execute completely offline w
 - Embedded Release Manifest Schema: [`schemas/embedded-release.schema.json`](schemas/embedded-release.schema.json)
 - Hardware Target Matrix Schema: [`schemas/hardware-matrix.schema.json`](schemas/hardware-matrix.schema.json)
 - Pipeline Run Attestation Schema: [`schemas/pipeline-run.schema.json`](schemas/pipeline-run.schema.json)
+- Repository Bump Policy Schema: [`schemas/bump-policy.schema.json`](schemas/bump-policy.schema.json)
 - Conformance Checker: [`operations/conformance.py`](operations/conformance.py)
