@@ -2,7 +2,7 @@
 
 Standard Semantycznego Wersjonowania (SemVer) i Potoków CI/CD dla heterogenicznych systemów rozproszonych łączących komputery brzegowe (np. Raspberry Pi 5) oraz mikrokontrolery sterujące z oprogramowaniem układowym (np. M5Stack CoreS3 / ESP32-S3).
 
-Wersja normatywna: **0.2.0**. HOME: `wellmanifest`.
+Wersja normatywna: **0.2.1**. HOME: `wellmanifest`.
 
 ---
 

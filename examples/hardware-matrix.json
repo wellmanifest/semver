@@ -1,5 +1,5 @@
 {
-  "$schema": "https://wellmanifest.dev/schemas/semver/hardware-matrix/v1",
+  "$schema": "https://wellmanifest.com/schemas/semver/hardware-matrix/v1",
   "schema": "wellmanifest.semver/hardware-matrix/v1",
   "matrix_version": "2026.10",
   "profiles": [

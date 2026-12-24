@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://wellmanifest.dev/schemas/semver/embedded-release/v1",
+  "$id": "https://wellmanifest.com/schemas/semver/embedded-release/v1",
   "title": "EmbeddedHeterogeneousReleaseManifest",
   "description": "Formal release manifest declaring SemVer versions, binary identities, and deployment contracts across edge hosts and microcontroller nodes.",
   "type": "object",

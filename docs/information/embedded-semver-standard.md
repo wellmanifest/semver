@@ -130,7 +130,7 @@ Każde oficjalne wydanie systemu w architekturze RPi5 + M5Stack generuje zwalido
 
 ```json
 {
-  "$schema": "https://wellmanifest.dev/schemas/semver/embedded-release/v1",
+  "$schema": "https://wellmanifest.com/schemas/semver/embedded-release/v1",
   "schema": "wellmanifest.semver/embedded-release/v1",
   "release_id": "rel-9b7e41ac",
   "system_version": "1.1.60",
