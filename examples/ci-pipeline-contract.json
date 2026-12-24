@@ -1,5 +1,5 @@
 {
-  "$schema": "https://wellmanifest.dev/schemas/semver/pipeline-run/v1",
+  "$schema": "https://wellmanifest.com/schemas/semver/pipeline-run/v1",
   "schema": "wellmanifest.semver/pipeline-run/v1",
   "run_id": "pipe-run-20261013-0544",
   "commit_sha": "e21a9a7a65a1e0a09a3e4ebda039cab938d4f790",
