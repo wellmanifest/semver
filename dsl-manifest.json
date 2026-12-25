@@ -1,10 +1,10 @@
 {
-  "$schema": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/c9b44856168e80a0738342d0551c0f2ff64012c2/schemas/dsl-manifest.schema.json",
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.semver",
   "name": "Wellmanifest Embedded Semantic Versioning and CI/CD Pipeline Lifecycle",
   "version": "0.2.1",
-  "status": "normative",
+  "status": "stable",
   "purpose": "Standardize semantic versioning, immutable binary identities, dual-build CI/CD, A/B OTA deployment, and hardware safety contracts for heterogeneous fleets spanning Linux edge hosts (e.g. Raspberry Pi 5) and microcontroller firmware (e.g. M5Stack CoreS3 / ESP32-S3).",
   "domain": "embedded-semver-cicd",
   "owners": [
@@ -14,13 +14,14 @@
       "responsibilities": [
         "semantics",
         "validation",
-        "embedded-matrix-compatibility"
+        "compatibility"
       ]
     }
   ],
   "source": {
     "repository": "https://github.com/wellmanifest/semver",
     "path": "policy.json",
+    "declaredVersion": "0.2.1",
     "canonical": "json-ast",
     "mediaType": "application/json",
     "selectors": [
@@ -46,42 +47,138 @@
     {
       "path": "policy.json",
       "role": "normative-source",
-      "digest": "sha256:policy"
+      "digest": "sha256:b59d20351719f48726581793ebb8a7f15981172f4b9c8edf23135ff5befbd959"
     },
     {
       "path": "schemas/embedded-release.schema.json",
       "role": "schema",
-      "digest": "sha256:release-schema"
+      "digest": "sha256:490a69c507d14f1d92522bea81cef4833a65b59c7591678ca13a6ffad1349e63"
     },
     {
       "path": "schemas/hardware-matrix.schema.json",
       "role": "schema",
-      "digest": "sha256:matrix-schema"
+      "digest": "sha256:4e958c601f753774aacb9ed00804933ea91a19f011d482d5a6297b69efc04929"
     },
     {
       "path": "schemas/pipeline-run.schema.json",
       "role": "schema",
-      "digest": "sha256:pipeline-schema"
+      "digest": "sha256:4eeb3c03311c4e169866d26907c907e76b30cb148dc0dc50a78279ae0c49ca20"
     },
     {
       "path": "schemas/bump-policy.schema.json",
       "role": "schema",
-      "digest": "sha256:bump-policy-schema"
+      "digest": "sha256:ee8a0b398beb86b7c5eb898d7e99c7296502e8f9c6977cd373e670844b73e602"
     },
     {
       "path": "operations/conformance.py",
       "role": "parser-contract",
-      "digest": "sha256:conformance"
+      "digest": "sha256:ef58b4d1e181a9275a17caf7edf27b30b9afbf47e1c347b5af431e74956a0aac"
     },
     {
       "path": "docs/information/embedded-semver-standard.md",
-      "role": "specification",
-      "digest": "sha256:spec"
+      "role": "documentation",
+      "digest": "sha256:aebda67719f9ea3d2a77b8b7bf8c04851717a03c05d7f6f42b069574c66aa1ac"
     }
   ],
-  "rules": {
-    "count": 26,
-    "prefix": "SEMVER-",
-    "catalog": "policy.json"
+  "namespaces": [
+    {
+      "prefix": "semver",
+      "uri": "https://wellmanifest.com/semver/"
+    }
+  ],
+  "projections": [],
+  "lifecycle": {
+    "compatibility": "semver",
+    "stability": "stable",
+    "breaking": "major",
+    "additive": "minor",
+    "fix": "patch"
+  },
+  "semantics": {
+    "effectModel": "declarative-policy",
+    "unknownPolicy": "reject",
+    "authoritySchema": null
+  },
+  "llm": {
+    "mode": "none",
+    "requestSchemas": [],
+    "responseSchemas": [],
+    "naturalLanguage": "forbidden",
+    "sourceSchema": null,
+    "decisionProtocol": "none",
+    "modelAuthority": "none",
+    "strict": true
+  },
+  "documentation": {
+    "vocabularyKind": "documents",
+    "commandRoot": "docs",
+    "errorRoot": "docs/ERROR",
+    "criticalRoot": "docs/CRITICAL",
+    "commands": [],
+    "errorCodes": [],
+    "criticalCodes": []
+  },
+  "findingPolicy": {
+    "schema": "wellmanifest.dsl/findings/v1",
+    "requiredProducers": [
+      "wellmanifest.semver.conformance"
+    ],
+    "securityProducers": [
+      "wellmanifest.semver.conformance"
+    ],
+    "blockingSeverities": [
+      "critical"
+    ],
+    "requireEvaluable": true,
+    "blockUnresolvedSecurity": true
+  },
+  "publicationPolicy": {
+    "declaredTier": "review",
+    "deterministic": true,
+    "independentReview": true,
+    "externalAuthority": false,
+    "runtimeIsolation": false
+  },
+  "conformance": {
+    "levels": [
+      "manifest",
+      "contract"
+    ],
+    "commands": [
+      "python3 -m unittest discover -s tests -v",
+      "python3 operations/conformance.py examples/heterogeneous-release-manifest.json"
+    ],
+    "validExamples": [
+      "examples/heterogeneous-release-manifest.json",
+      "examples/hardware-matrix.json",
+      "examples/ci-pipeline-contract.json",
+      "examples/bump-policy.json"
+    ],
+    "invalidExamples": []
+  },
+  "mappings": [
+    {
+      "standard": "wellmanifest/dsl",
+      "version": "0.1.0-dev",
+      "relation": "implements",
+      "uri": "https://github.com/wellmanifest/dsl"
+    }
+  ],
+  "standardsLock": {
+    "schema": "wellmanifest.standards-lock/v1",
+    "entries": [
+      {
+        "standard": "wellmanifest.dsl",
+        "version": "0.1.0-dev",
+        "repository": "https://github.com/wellmanifest/dsl",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
+        "contracts": [
+          {
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
+          }
+        ]
+      }
+    ]
   }
 }
